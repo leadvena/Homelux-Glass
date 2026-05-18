@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-arabic: "Cairo", sans-serif;
+  
+  --color-gold: #C9A84C;
+  --color-gold-light: #DFCA8B;
+  --color-gold-dark: #A68735;
+  --color-midnight: #0A0A0A;
+  --color-charcoal: #1A1A1A;
+  --color-softwhite: #F5F5F0;
+
+  --tracking-luxury: 0.6em;
+  --tracking-wide: 0.2em;
+}
+
+@layer base {
+  html[dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+  
+  html[dir="ltr"] {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply bg-midnight text-softwhite antialiased;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-md border border-white/10;
+  }
+  
+  .glass-gold {
+    @apply bg-gold/5 backdrop-blur-md border border-gold/20;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, var(--color-gold-dark) 0%, var(--color-gold) 50%, var(--color-gold-light) 100%);
+  }
+  
+  .dark-gradient {
+    background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(201, 168, 76, 0.1) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite linear;
+  }
+  
+  .spotlight {
+    @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-gradient-to-tr from-gold/20 via-transparent to-transparent rounded-full blur-[120px] pointer-events-none;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}

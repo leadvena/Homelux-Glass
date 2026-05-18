@@ -1,0 +1,6 @@
+{
+  "name": "HomeLux Glass - Luxury Glass & Mirror Works",
+  "description": "Premium bilingual mobile-first website for a luxury glass and mirror works company in the UAE. Featuring shower enclosures, glass staircases, mirror works, and custom glass solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
